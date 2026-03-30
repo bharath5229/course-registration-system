@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5; /* pale grey */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: black;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: black;
+        }
+
+        button {
+            width: 95%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            background: #f0f0f0;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Register Student</h2>
+
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="email" placeholder="Email">
+    <input type="number" id="courseId" placeholder="Course ID">
+
+    <button onclick="register()">Register</button>
+
+    <h2>Courses</h2>
+
+    <button onclick="loadCourses()">Load Courses</button>
+
+    <ul id="courses"></ul>
+
+</div>
+
+<script>
+    function register() {
+        fetch('/api/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                courseId: document.getElementById('courseId').value
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert("Student Registered!");
+        });
+    }
+
+    function loadCourses() {
+        fetch('/api/courses')
+        .then(res => res.json())
+        .then(data => {
+            let list = document.getElementById('courses');
+            list.innerHTML = "";
+
+            data.forEach(course => {
+                let li = document.createElement('li');
+                li.innerText = course.name + " (ID: " + course.id + ")";
+                list.appendChild(li);
+            });
+        });
+    }
+</script>
+
+</body>
+</html>
